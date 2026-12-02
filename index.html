@@ -159,19 +159,9 @@
   <script>
     let isAnimating = false;
 
-    function getComment(score) {
-      if (score === 0) return "Sıfır mı?! Bir yanlışlık olmalı... 😭";
-      if (score <= 20) return "Eyvah, biraz daha çaba lazım gibi 😬";
-      if (score <= 45) return "Fena değil ama daha yolumuz var 🤔";
-      if (score <= 70) return "Gayet iyi, kalpler ısınmaya başladı 😊";
-      if (score <= 89) return "Bayağı seviyorsun, bu iş tamam! 🥰";
-      if (score <= 99) return "Neredeyse kusursuz, kalpler havada! 😍";
-      return "TAM %100! Sonsuz sevgi kilidi açıldı! 💖🔥";
-    }
-
     function spawnHearts() {
       const hearts = ["❤️", "💖", "💕", "💘", "✨"];
-      for (let i = 0; i < 14; i++) {
+      for (let i = 0; i < 16; i++) {
         setTimeout(() => {
           const heart = document.createElement("div");
           heart.className = "floating-heart";
@@ -180,7 +170,7 @@
           document.body.appendChild(heart);
 
           setTimeout(() => heart.remove(), 2800);
-        }, i * 100);
+        }, i * 90);
       }
     }
 
@@ -195,10 +185,9 @@
       btn.disabled = true;
       messageDisplay.textContent = "Hesaplanıyor...";
 
-      // 0 ile 100 arasında rastgele tam sayı üretir
-      const targetScore = Math.floor(Math.random() * 101);
+      const targetScore = 100;
       let current = 0;
-      const duration = 650;
+      const duration = 750;
       const stepTime = 20;
       const steps = duration / stepTime;
       const increment = targetScore / steps;
@@ -207,15 +196,12 @@
         current += increment;
         if (current >= targetScore) {
           clearInterval(timer);
-          percentageDisplay.textContent = "%" + targetScore;
-          messageDisplay.textContent = getComment(targetScore);
+          percentageDisplay.textContent = "%100";
+          messageDisplay.textContent = "TAM %100! Sonsuz sevgi kilidi açıldı! 💖🔥";
           btn.textContent = "Tekrar Dene 🔄";
           btn.disabled = false;
           isAnimating = false;
-
-          if (targetScore >= 80) {
-            spawnHearts();
-          }
+          spawnHearts();
         } else {
           percentageDisplay.textContent = "%" + Math.floor(current);
         }
